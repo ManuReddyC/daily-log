@@ -1,0 +1,26 @@
+name: Always Green Bot
+
+on:
+  schedule:
+    # This schedules the task to run every single day at 12:00 UTC
+    - cron: '0 12 * * *'
+  workflow_dispatch: # This allows you to manually trigger it with a button
+
+jobs:
+  update-log:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Make a small change to a log file
+        run: |
+          echo "Automated update on $(date)" >> daily_activity.txt
+
+      - name: Commit and push the changes back to GitHub
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add daily_activity.txt
+          git commit -m "Automated daily activity update [skip ci]"
+          git push
